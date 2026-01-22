@@ -12,7 +12,7 @@ StorageOrganizer delivers a camera-first PWA for organizing physical belongings 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Auth** - Project setup, Google OAuth, session persistence
+- [x] **Phase 1: Foundation & Auth** - Project setup, Google OAuth, session persistence
 - [ ] **Phase 2: Data Model & CRUD** - Locations, containers, items with full CRUD operations
 - [ ] **Phase 3: Photo Capture** - Camera integration, R2 storage, multi-photo workflow
 - [ ] **Phase 4: Search & Discovery** - Search functionality, filtering, tagging system
@@ -33,9 +33,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project setup (monorepo, Vite, wrangler, Drizzle schema)
-- [ ] 01-02-PLAN.md — Backend auth (Hono routes, Arctic OAuth, KV sessions, TenantDB)
-- [ ] 01-03-PLAN.md — Frontend auth (Vue app shell, login page, auth state, API client)
+- [x] 01-01-PLAN.md — Project setup (monorepo, Vite, wrangler, Drizzle schema)
+- [x] 01-02-PLAN.md — Backend auth (Hono routes, Arctic OAuth, KV sessions, TenantDB)
+- [x] 01-03-PLAN.md — Frontend auth (Vue app shell, login page, auth state, API client)
 
 ### Phase 2: Data Model & CRUD
 **Goal**: Users can create and manage locations, containers, and items in a three-level hierarchy
@@ -131,8 +131,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Auth | 0/3 | Planned | - |
-| 2. Data Model & CRUD | 0/TBD | Not started | - |
+| 1. Foundation & Auth | 3/3 | Complete | 2026-01-22 |
+| 2. Data Model & CRUD | 0/TBD | Ready | - |
 | 3. Photo Capture | 0/TBD | Not started | - |
 | 4. Search & Discovery | 0/TBD | Not started | - |
 | 5. PWA & Polish | 0/TBD | Not started | - |
@@ -140,4 +140,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-21*
+*Last updated: 2026-01-22*

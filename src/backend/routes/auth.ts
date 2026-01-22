@@ -99,7 +99,8 @@ authRoutes.get('/callback', async (c) => {
       path: '/'
     })
 
-    return c.redirect('/')
+    const frontendUrl = c.env.FRONTEND_URL || origin
+    return c.redirect(frontendUrl)
   } catch (e) {
     console.error('OAuth error:', e)
     return c.text('Authentication failed', 500)

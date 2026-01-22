@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-01-21)
 
 **Core value:** Find what you have before buying another one
-**Current focus:** Phase 1 - Foundation & Auth
+**Current focus:** Phase 2 - Data Model & CRUD
 
 ## Current Position
 
-Phase: 1 of 6 (Foundation & Auth)
-Plan: 2 of TBD in current phase
-Status: In progress
-Last activity: 2026-01-22 — Completed 01-02-PLAN.md (Backend Auth)
+Phase: 2 of 6 (Data Model & CRUD)
+Plan: 0 of TBD in current phase
+Status: Ready to plan
+Last activity: 2026-01-22 — Completed Phase 1 (Foundation & Auth)
 
-Progress: [██░░░░░░░░] ~10%
+Progress: [██████████░░░░░░░░░░] ~17%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 3 min
-- Total execution time: 0.1 hours
+- Total plans completed: 3
+- Average duration: 3.7 min
+- Total execution time: 0.2 hours
 
 **By Phase:**
 
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| 01-foundation-auth | 2 | 6 min | 3 min |
+| Phase | Plans | Total | Avg/Plan | Status |
+|-------|-------|-------|----------|--------|
+| 01-foundation-auth | 3 | 11 min | 3.7 min | Complete |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (3 min)
-- Trend: Consistent 3 min/plan
+- Last 5 plans: 01-01 (3 min), 01-02 (3 min), 01-03 (5 min)
+- Trend: Consistent ~4 min/plan
 
 *Updated after each plan completion*
 
@@ -52,6 +52,8 @@ Recent decisions affecting current work:
 - [01-02] PKCE flow with state and code_verifier in httpOnly cookies
 - [01-02] Session TTL renewed on every request (sliding expiration)
 - [01-02] TenantDB injected via middleware for /api/* routes only
+- [01-03] Module-level refs in useAuth for shared state across components
+- [01-03] FRONTEND_URL env var for dev/prod redirect handling
 
 ### Pending Todos
 
@@ -64,7 +66,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Completed 01-02-PLAN.md (Backend Auth)
+Stopped at: Phase 1 complete, ready for Phase 2 planning
 Resume file: None
 
 ---

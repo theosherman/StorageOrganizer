@@ -4,6 +4,7 @@ export type Bindings = {
   R2_IMAGES: R2Bucket
   GOOGLE_CLIENT_ID: string
   GOOGLE_CLIENT_SECRET: string
+  FRONTEND_URL?: string
 }
 
 export interface Session {
