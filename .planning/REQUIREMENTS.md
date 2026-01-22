@@ -1,0 +1,166 @@
+# Requirements: StorageOrganizer
+
+**Defined:** 2026-01-21
+**Core Value:** Find what you have before buying another one
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Authentication
+
+- [ ] **AUTH-01**: User can sign in with Google OAuth
+- [ ] **AUTH-02**: User session persists across browser refresh
+
+### Locations
+
+- [ ] **LOC-01**: User can create location with name and description
+- [ ] **LOC-02**: User can edit location name and description
+- [ ] **LOC-03**: User can delete location (with confirmation)
+- [ ] **LOC-04**: User can view list of their locations
+
+### Containers
+
+- [ ] **CONT-01**: User can create container with name, description, photo, color label
+- [ ] **CONT-02**: User can assign container to a location
+- [ ] **CONT-03**: User can edit container details
+- [ ] **CONT-04**: User can delete container (with confirmation)
+- [ ] **CONT-05**: User can view containers within a location
+- [ ] **CONT-06**: Container without location appears in Unorganized section
+
+### Items
+
+- [ ] **ITEM-01**: User can create item with title, description, images, tags
+- [ ] **ITEM-02**: User can assign item to a container
+- [ ] **ITEM-03**: User can edit item details
+- [ ] **ITEM-04**: User can delete item (with confirmation)
+- [ ] **ITEM-05**: User can view items within a container
+- [ ] **ITEM-06**: Item without container or with default title appears in Unorganized section
+
+### Photo Capture
+
+- [ ] **PHOTO-01**: User can take photo using device camera
+- [ ] **PHOTO-02**: User can add multiple photos to an item
+- [ ] **PHOTO-03**: User sees photo preview before saving
+- [ ] **PHOTO-04**: Main page has prominent camera button for quick capture
+- [ ] **PHOTO-05**: After capture, user sees preview list with title field and container dropdown
+- [ ] **PHOTO-06**: User can take additional photos via + button in preview list
+- [ ] **PHOTO-07**: Container dropdown allows typing to create new container inline
+- [ ] **PHOTO-08**: Default container is last-used container (if any)
+- [ ] **PHOTO-09**: Default title is timestamp (recognized as unorganized by app)
+
+### Tags
+
+- [ ] **TAG-01**: User can create custom tags
+- [ ] **TAG-02**: User can assign multiple tags to an item
+- [ ] **TAG-03**: User can remove tags from an item
+- [ ] **TAG-04**: Tags are personal to each user
+
+### Search
+
+- [ ] **SRCH-01**: User can search from main page search bar
+- [ ] **SRCH-02**: Search matches item titles, descriptions, tags
+- [ ] **SRCH-03**: Search matches container names and location names
+- [ ] **SRCH-04**: Search supports partial matching (e.g., "screw" finds "screwdriver")
+- [ ] **SRCH-05**: User can filter results by location
+- [ ] **SRCH-06**: User can filter results by container
+- [ ] **SRCH-07**: User can filter results by tag
+
+### UI/UX
+
+- [ ] **UI-01**: App is mobile-first responsive design
+- [ ] **UI-02**: Main page shows search bar and camera button
+- [ ] **UI-03**: User can toggle dark/light mode
+- [ ] **UI-04**: App is installable as PWA (add to home screen)
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Authentication
+
+- **AUTH-03**: User can switch between multiple Google accounts
+
+### Containers
+
+- **CONT-07**: User can generate QR code for container
+- **CONT-08**: User can print QR code label
+
+### Batch Operations
+
+- **BATCH-01**: User can select multiple items
+- **BATCH-02**: User can move selected items to different container
+- **BATCH-03**: User can apply tag to selected items
+- **BATCH-04**: User can delete selected items
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Offline mode | Complexity not worth it, always-connected assumption |
+| Sharing between users | Personal inventory only, avoids real-time complexity |
+| Barcode/QR scanning | Manual entry sufficient, scanning adds mobile complexity |
+| Export/import | Not needed initially, can add if users request |
+| Insurance valuation | Wrong use case — this is for findability, not documentation |
+| Serial number tracking | Wrong use case — targeting everyday items, not assets |
+| AI image recognition | High complexity, can add post-MVP when proven |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| AUTH-01 | — | Pending |
+| AUTH-02 | — | Pending |
+| LOC-01 | — | Pending |
+| LOC-02 | — | Pending |
+| LOC-03 | — | Pending |
+| LOC-04 | — | Pending |
+| CONT-01 | — | Pending |
+| CONT-02 | — | Pending |
+| CONT-03 | — | Pending |
+| CONT-04 | — | Pending |
+| CONT-05 | — | Pending |
+| CONT-06 | — | Pending |
+| ITEM-01 | — | Pending |
+| ITEM-02 | — | Pending |
+| ITEM-03 | — | Pending |
+| ITEM-04 | — | Pending |
+| ITEM-05 | — | Pending |
+| ITEM-06 | — | Pending |
+| PHOTO-01 | — | Pending |
+| PHOTO-02 | — | Pending |
+| PHOTO-03 | — | Pending |
+| PHOTO-04 | — | Pending |
+| PHOTO-05 | — | Pending |
+| PHOTO-06 | — | Pending |
+| PHOTO-07 | — | Pending |
+| PHOTO-08 | — | Pending |
+| PHOTO-09 | — | Pending |
+| TAG-01 | — | Pending |
+| TAG-02 | — | Pending |
+| TAG-03 | — | Pending |
+| TAG-04 | — | Pending |
+| SRCH-01 | — | Pending |
+| SRCH-02 | — | Pending |
+| SRCH-03 | — | Pending |
+| SRCH-04 | — | Pending |
+| SRCH-05 | — | Pending |
+| SRCH-06 | — | Pending |
+| SRCH-07 | — | Pending |
+| UI-01 | — | Pending |
+| UI-02 | — | Pending |
+| UI-03 | — | Pending |
+| UI-04 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 38 total
+- Mapped to phases: 0
+- Unmapped: 38 ⚠️
+
+---
+*Requirements defined: 2026-01-21*
+*Last updated: 2026-01-21 after initial definition*
