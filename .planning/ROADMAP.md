@@ -49,11 +49,16 @@ Plans:
   5. User can delete containers with confirmation
   6. User can create items with title and description, assign to container, and view items within container
   7. User can edit item details and delete items with confirmation
-  8. Hierarchical navigation works (location → containers → items)
-**Plans**: TBD
+  8. Hierarchical navigation works (location -> containers -> items)
+**Plans**: 6 plans
 
 Plans:
-- [ ] TBD
+- [ ] 02-01-PLAN.md — Database schema and TenantDB CRUD methods
+- [ ] 02-02-PLAN.md — Backend API routes with Zod validation
+- [ ] 02-03-PLAN.md — Frontend composables and dialog components
+- [ ] 02-04-PLAN.md — Location and container pages with navigation
+- [ ] 02-05-PLAN.md — Item CRUD UI with tag management
+- [ ] 02-06-PLAN.md — Human verification of complete flow
 
 ### Phase 3: Photo Capture
 **Goal**: Users can capture items via camera-first flow with multi-photo support and preview list
@@ -127,12 +132,12 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Auth | 3/3 | Complete | 2026-01-22 |
-| 2. Data Model & CRUD | 0/TBD | Ready | - |
+| 2. Data Model & CRUD | 0/6 | Ready | - |
 | 3. Photo Capture | 0/TBD | Not started | - |
 | 4. Search & Discovery | 0/TBD | Not started | - |
 | 5. PWA & Polish | 0/TBD | Not started | - |
