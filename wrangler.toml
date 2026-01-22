@@ -1,0 +1,21 @@
+name = "storage-organizer"
+main = "src/backend/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "storage-organizer-db"
+database_id = "placeholder-update-after-create"
+migrations_dir = "drizzle"
+
+[[kv_namespaces]]
+binding = "KV_SESSIONS"
+id = "placeholder-update-after-create"
+
+[[r2_buckets]]
+binding = "R2_IMAGES"
+bucket_name = "storage-organizer-images"
