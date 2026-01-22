@@ -30,10 +30,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User session persists across browser refresh without re-authentication
   3. User can sign out and confirm session is terminated
   4. Multi-user support works with tenant isolation (different Google accounts see different data)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] TBD
+- [ ] 01-01-PLAN.md — Project setup (monorepo, Vite, wrangler, Drizzle schema)
+- [ ] 01-02-PLAN.md — Backend auth (Hono routes, Arctic OAuth, KV sessions, TenantDB)
+- [ ] 01-03-PLAN.md — Frontend auth (Vue app shell, login page, auth state, API client)
 
 ### Phase 2: Data Model & CRUD
 **Goal**: Users can create and manage locations, containers, and items in a three-level hierarchy
@@ -116,6 +118,7 @@ Plans:
   5. User can easily complete incomplete containers from Unorganized section (assign location)
   6. Unorganized section displays count and provides quick access from main navigation
   7. Items and containers disappear from Unorganized section once properly organized
+
 **Plans**: TBD
 
 Plans:
@@ -128,7 +131,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Auth | 0/TBD | Not started | - |
+| 1. Foundation & Auth | 0/3 | Planned | - |
 | 2. Data Model & CRUD | 0/TBD | Not started | - |
 | 3. Photo Capture | 0/TBD | Not started | - |
 | 4. Search & Discovery | 0/TBD | Not started | - |
