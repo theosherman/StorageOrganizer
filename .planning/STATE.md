@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 1 of 6 (Foundation & Auth)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-21 — Roadmap created with 6 phases covering all 38 v1 requirements
+Plan: 1 of TBD in current phase
+Status: In progress
+Last activity: 2026-01-22 — Completed 01-01-PLAN.md (Project Setup)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] ~5%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: - min
-- Total execution time: 0.0 hours
+- Total plans completed: 1
+- Average duration: 3 min
+- Total execution time: 0.05 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation-auth | 1 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: Not yet established
+- Last 5 plans: 01-01 (3 min)
+- Trend: Establishing baseline
 
 *Updated after each plan completion*
 
@@ -46,6 +46,9 @@ Recent decisions affecting current work:
 - Camera-first main page (low friction = actually used)
 - Unorganized as inbox (deferred organization reduces capture friction)
 - No offline mode (complexity not worth it, always-connected assumption)
+- [01-01] ES2022 target with bundler moduleResolution for modern Workers runtime
+- [01-01] Path aliases @frontend, @backend, @shared for clean imports
+- [01-01] Dark theme default in Vuetify
 
 ### Pending Todos
 
@@ -57,10 +60,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-21
-Stopped at: Roadmap creation complete with 6 phases and 38 requirements mapped
+Last session: 2026-01-22
+Stopped at: Completed 01-01-PLAN.md (Project Setup)
 Resume file: None
 
 ---
 *Created: 2026-01-21*
-*Last updated: 2026-01-21*
+*Last updated: 2026-01-22*
