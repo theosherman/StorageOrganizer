@@ -6,12 +6,6 @@ export type Bindings = {
   GOOGLE_CLIENT_SECRET: string
 }
 
-export type Variables = {
-  session?: Session
-  userId?: string
-  db?: TenantDB
-}
-
 export interface Session {
   userId: string
   email: string
@@ -21,7 +15,18 @@ export interface Session {
   lastActivityAt: number
 }
 
+// TenantDB interface for type checking
+// Implementation in @backend/db/queries.ts
 export interface TenantDB {
-  // Placeholder for tenant-aware database wrapper
-  // Will be implemented in auth phase
+  readonly raw: unknown
+  readonly userId: string
+  getUserByGoogleId(googleId: string): Promise<unknown>
+  createUser(data: { id: string; googleId: string; email: string; name?: string; pictureUrl?: string }): Promise<unknown>
+  getUser(userId: string): Promise<unknown>
+}
+
+export type Variables = {
+  session?: Session
+  userId?: string
+  db?: TenantDB
 }
