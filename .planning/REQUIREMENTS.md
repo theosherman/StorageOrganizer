@@ -9,32 +9,32 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication
 
-- [ ] **AUTH-01**: User can sign in with Google OAuth
-- [ ] **AUTH-02**: User session persists across browser refresh
+- [x] **AUTH-01**: User can sign in with Google OAuth
+- [x] **AUTH-02**: User session persists across browser refresh
 
 ### Locations
 
-- [ ] **LOC-01**: User can create location with name and description
-- [ ] **LOC-02**: User can edit location name and description
-- [ ] **LOC-03**: User can delete location (with confirmation)
-- [ ] **LOC-04**: User can view list of their locations
+- [x] **LOC-01**: User can create location with name and description
+- [x] **LOC-02**: User can edit location name and description
+- [x] **LOC-03**: User can delete location (with confirmation)
+- [x] **LOC-04**: User can view list of their locations
 
 ### Containers
 
-- [ ] **CONT-01**: User can create container with name, description, photo, color label
-- [ ] **CONT-02**: User can assign container to a location
-- [ ] **CONT-03**: User can edit container details
-- [ ] **CONT-04**: User can delete container (with confirmation)
-- [ ] **CONT-05**: User can view containers within a location
+- [x] **CONT-01**: User can create container with name, description, photo, color label
+- [x] **CONT-02**: User can assign container to a location
+- [x] **CONT-03**: User can edit container details
+- [x] **CONT-04**: User can delete container (with confirmation)
+- [x] **CONT-05**: User can view containers within a location
 - [ ] **CONT-06**: Container without location appears in Unorganized section
 
 ### Items
 
-- [ ] **ITEM-01**: User can create item with title, description, images, tags
-- [ ] **ITEM-02**: User can assign item to a container
-- [ ] **ITEM-03**: User can edit item details
-- [ ] **ITEM-04**: User can delete item (with confirmation)
-- [ ] **ITEM-05**: User can view items within a container
+- [x] **ITEM-01**: User can create item with title, description, images, tags
+- [x] **ITEM-02**: User can assign item to a container
+- [x] **ITEM-03**: User can edit item details
+- [x] **ITEM-04**: User can delete item (with confirmation)
+- [x] **ITEM-05**: User can view items within a container
 - [ ] **ITEM-06**: Item without container or with default title appears in Unorganized section
 
 ### Photo Capture
@@ -113,23 +113,23 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| LOC-01 | Phase 2 | Pending |
-| LOC-02 | Phase 2 | Pending |
-| LOC-03 | Phase 2 | Pending |
-| LOC-04 | Phase 2 | Pending |
-| CONT-01 | Phase 2 | Pending |
-| CONT-02 | Phase 2 | Pending |
-| CONT-03 | Phase 2 | Pending |
-| CONT-04 | Phase 2 | Pending |
-| CONT-05 | Phase 2 | Pending |
+| AUTH-01 | Phase 1 | Complete |
+| AUTH-02 | Phase 1 | Complete |
+| LOC-01 | Phase 2 | Complete |
+| LOC-02 | Phase 2 | Complete |
+| LOC-03 | Phase 2 | Complete |
+| LOC-04 | Phase 2 | Complete |
+| CONT-01 | Phase 2 | Complete |
+| CONT-02 | Phase 2 | Complete |
+| CONT-03 | Phase 2 | Complete |
+| CONT-04 | Phase 2 | Complete |
+| CONT-05 | Phase 2 | Complete |
 | CONT-06 | Phase 6 | Pending |
-| ITEM-01 | Phase 2 | Pending |
-| ITEM-02 | Phase 2 | Pending |
-| ITEM-03 | Phase 2 | Pending |
-| ITEM-04 | Phase 2 | Pending |
-| ITEM-05 | Phase 2 | Pending |
+| ITEM-01 | Phase 2 | Complete |
+| ITEM-02 | Phase 2 | Complete |
+| ITEM-03 | Phase 2 | Complete |
+| ITEM-04 | Phase 2 | Complete |
+| ITEM-05 | Phase 2 | Complete |
 | ITEM-06 | Phase 6 | Pending |
 | PHOTO-01 | Phase 3 | Pending |
 | PHOTO-02 | Phase 3 | Pending |
@@ -163,4 +163,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-01-21*
-*Last updated: 2026-01-21 after roadmap creation*
+*Last updated: 2026-01-22 after Phase 2 completion*

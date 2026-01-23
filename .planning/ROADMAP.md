@@ -13,7 +13,7 @@ StorageOrganizer delivers a camera-first PWA for organizing physical belongings 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Auth** - Project setup, Google OAuth, session persistence
-- [ ] **Phase 2: Data Model & CRUD** - Locations, containers, items with full CRUD operations
+- [x] **Phase 2: Data Model & CRUD** - Locations, containers, items with full CRUD operations
 - [ ] **Phase 3: Photo Capture** - Camera integration, R2 storage, multi-photo workflow
 - [ ] **Phase 4: Search & Discovery** - Search functionality, filtering, tagging system
 - [ ] **Phase 5: PWA & Polish** - PWA installation, dark mode, mobile-first responsive design
@@ -53,12 +53,12 @@ Plans:
 **Plans**: 6 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Database schema and TenantDB CRUD methods
-- [ ] 02-02-PLAN.md — Backend API routes with Zod validation
-- [ ] 02-03-PLAN.md — Frontend composables and dialog components
-- [ ] 02-04-PLAN.md — Location and container pages with navigation
-- [ ] 02-05-PLAN.md — Item CRUD UI with tag management
-- [ ] 02-06-PLAN.md — Human verification of complete flow
+- [x] 02-01-PLAN.md — Database schema and TenantDB CRUD methods
+- [x] 02-02-PLAN.md — Backend API routes with Zod validation
+- [x] 02-03-PLAN.md — Frontend composables and dialog components
+- [x] 02-04-PLAN.md — Location and container pages with navigation
+- [x] 02-05-PLAN.md — Item CRUD UI with tag management
+- [x] 02-06-PLAN.md — Human verification of complete flow
 
 ### Phase 3: Photo Capture
 **Goal**: Users can capture items via camera-first flow with multi-photo support and preview list
@@ -137,7 +137,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Auth | 3/3 | Complete | 2026-01-22 |
-| 2. Data Model & CRUD | 0/6 | Ready | - |
+| 2. Data Model & CRUD | 6/6 | Complete | 2026-01-22 |
 | 3. Photo Capture | 0/TBD | Not started | - |
 | 4. Search & Discovery | 0/TBD | Not started | - |
 | 5. PWA & Polish | 0/TBD | Not started | - |
