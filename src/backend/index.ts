@@ -3,6 +3,9 @@ import { cors } from 'hono/cors'
 import type { Bindings, Variables } from '@shared/types'
 import { authRoutes } from './routes/auth'
 import { sessionMiddleware, tenantMiddleware } from './middleware/tenant'
+import { locationsRouter } from './routes/locations'
+import { containersRouter } from './routes/containers'
+import { itemsRouter } from './routes/items'
 
 const app = new Hono<{ Bindings: Bindings; Variables: Variables }>()
 
@@ -23,5 +26,10 @@ app.get('/health', (c) => c.json({ status: 'ok' }))
 
 // Protected API routes will use tenantMiddleware
 app.use('/api/*', tenantMiddleware)
+
+// API routes
+app.route('/api/locations', locationsRouter)
+app.route('/api/containers', containersRouter)
+app.route('/api/items', itemsRouter)
 
 export default app
