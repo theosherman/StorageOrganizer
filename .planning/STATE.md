@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 2 of 6 (Data Model & CRUD)
-Plan: 1 of 6 in current phase
+Plan: 2 of 6 in current phase
 Status: In progress
-Last activity: 2026-01-22 — Completed 02-01-PLAN.md
+Last activity: 2026-01-23 — Completed 02-02-PLAN.md
 
-Progress: [███████████░░░░░░░░░] ~22%
+Progress: [███████████░░░░░░░░░] ~28%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 3.5 min
-- Total execution time: 0.2 hours
+- Total plans completed: 5
+- Average duration: 3.8 min
+- Total execution time: 0.3 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan | Status |
 |-------|-------|-------|----------|--------|
 | 01-foundation-auth | 3 | 11 min | 3.7 min | Complete |
-| 02-data-model-crud | 1 | 3 min | 3.0 min | In progress |
+| 02-data-model-crud | 2 | 9 min | 4.5 min | In progress |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (3 min), 01-03 (5 min), 02-01 (3 min)
-- Trend: Consistent ~3-4 min/plan
+- Last 5 plans: 01-02 (3 min), 01-03 (5 min), 02-01 (3 min), 02-02 (6 min)
+- Trend: Consistent ~3-5 min/plan
 
 *Updated after each plan completion*
 
@@ -58,6 +58,9 @@ Recent decisions affecting current work:
 - [02-01] JSON mode for tags array field in items table
 - [02-01] Stats methods return count of children for delete confirmation UI
 - [02-01] CASCADE delete on all foreign keys for automatic cleanup
+- [02-02] Separate create/update Zod schemas (create requires mandatory fields, update all optional)
+- [02-02] Stats endpoints for delete confirmation UX
+- [02-02] GET /:id for items includes images array automatically
 
 ### Pending Todos
 
@@ -69,10 +72,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-01-23
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
 
 ---
 *Created: 2026-01-21*
-*Last updated: 2026-01-22*
+*Last updated: 2026-01-23*
