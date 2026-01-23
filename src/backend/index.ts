@@ -6,6 +6,7 @@ import { sessionMiddleware, tenantMiddleware } from './middleware/tenant'
 import { locationsRouter } from './routes/locations'
 import { containersRouter } from './routes/containers'
 import { itemsRouter } from './routes/items'
+import { photosRouter } from './routes/photos'
 
 const app = new Hono<{ Bindings: Bindings; Variables: Variables }>()
 
@@ -31,5 +32,6 @@ app.use('/api/*', tenantMiddleware)
 app.route('/api/locations', locationsRouter)
 app.route('/api/containers', containersRouter)
 app.route('/api/items', itemsRouter)
+app.route('/api/photos', photosRouter)
 
 export default app
