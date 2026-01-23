@@ -47,3 +47,11 @@ export const itemSchemas = {
     tags: z.array(z.string().max(50, 'Each tag must be 50 characters or less')).max(20, 'Maximum 20 tags allowed').optional()
   })
 }
+
+// Photo schemas
+export const photoSchemas = {
+  presignedUrl: z.object({
+    itemId: z.string().uuid(),
+    mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp'])
+  })
+}
