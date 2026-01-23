@@ -24,6 +24,30 @@ export interface TenantDB {
   getUserByGoogleId(googleId: string): Promise<unknown>
   createUser(data: { id: string; googleId: string; email: string; name?: string; pictureUrl?: string }): Promise<unknown>
   getUser(userId: string): Promise<unknown>
+  // Locations
+  getLocations(): Promise<any>
+  getLocation(id: string): Promise<any>
+  createLocation(data: { name: string; description?: string }): Promise<any>
+  updateLocation(id: string, data: { name?: string; description?: string }): Promise<any>
+  deleteLocation(id: string): Promise<any>
+  getLocationStats(id: string): Promise<number>
+  // Containers
+  getContainersByLocation(locationId: string): Promise<any>
+  getContainer(id: string): Promise<any>
+  createContainer(data: { locationId: string; name: string; description?: string; photoKey?: string; colorLabel?: string }): Promise<any>
+  updateContainer(id: string, data: { name?: string; description?: string; photoKey?: string; colorLabel?: string }): Promise<any>
+  deleteContainer(id: string): Promise<any>
+  getContainerStats(id: string): Promise<number>
+  // Items
+  getItemsByContainer(containerId: string): Promise<any>
+  getItem(id: string): Promise<any>
+  createItem(data: { containerId: string; title: string; description?: string; tags?: string[] }): Promise<any>
+  updateItem(id: string, data: { title?: string; description?: string; tags?: string[] }): Promise<any>
+  deleteItem(id: string): Promise<any>
+  // ItemImages
+  getItemImages(itemId: string): Promise<any>
+  addItemImage(itemId: string, imageKey: string, order: number): Promise<any>
+  removeItemImage(imageId: string): Promise<any>
 }
 
 export type Variables = {
