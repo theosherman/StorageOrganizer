@@ -59,6 +59,10 @@ export class TenantDB {
   }
 
   // Container methods
+  async getContainers() {
+    return this.db.select().from(schema.containers).where(eq(schema.containers.userId, this.tenantId)).all()
+  }
+
   async getContainersByLocation(locationId: string) {
     return this.db.select().from(schema.containers).where(and(eq(schema.containers.locationId, locationId), eq(schema.containers.userId, this.tenantId))).all()
   }
@@ -85,6 +89,10 @@ export class TenantDB {
   }
 
   // Item methods
+  async getItems() {
+    return this.db.select().from(schema.items).where(eq(schema.items.userId, this.tenantId)).all()
+  }
+
   async getItemsByContainer(containerId: string) {
     return this.db.select().from(schema.items).where(and(eq(schema.items.containerId, containerId), eq(schema.items.userId, this.tenantId))).all()
   }

@@ -32,6 +32,7 @@ export interface TenantDB {
   deleteLocation(id: string): Promise<any>
   getLocationStats(id: string): Promise<number>
   // Containers
+  getContainers(): Promise<any>
   getContainersByLocation(locationId: string): Promise<any>
   getContainer(id: string): Promise<any>
   createContainer(data: { locationId: string; name: string; description?: string; photoKey?: string; colorLabel?: string }): Promise<any>
@@ -39,6 +40,7 @@ export interface TenantDB {
   deleteContainer(id: string): Promise<any>
   getContainerStats(id: string): Promise<number>
   // Items
+  getItems(): Promise<any>
   getItemsByContainer(containerId: string): Promise<any>
   getItem(id: string): Promise<any>
   createItem(data: { containerId: string; title: string; description?: string; tags?: string[] }): Promise<any>
