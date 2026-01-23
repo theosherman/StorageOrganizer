@@ -20,6 +20,7 @@
     "@vueuse/core": "^14.1.0",
     "arctic": "^3.7.0",
     "aws4fetch": "^1.0.20",
+    "browser-image-compression": "^2.0.2",
     "drizzle-orm": "^0.45.1",
     "hono": "^4.11.5",
     "ofetch": "^1.5.1",
