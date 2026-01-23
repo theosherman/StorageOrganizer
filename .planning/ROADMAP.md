@@ -73,10 +73,13 @@ Plans:
   6. Default container is last-used container (if any) for quick capture
   7. Photos are stored and retrieved successfully (R2 integration working)
   8. User can complete capture flow and see items with photos in container view
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] TBD
+- [ ] 03-01-PLAN.md — R2 backend infrastructure (presigned URL endpoint, aws4fetch)
+- [ ] 03-02-PLAN.md — Camera and upload composables (useCamera, usePhotoUpload, useLastUsedContainer)
+- [ ] 03-03-PLAN.md — Camera UI components (CameraCapture, PhotoPreviewList, ContainerCombobox)
+- [ ] 03-04-PLAN.md — Capture flow page and navigation integration (with human verification)
 
 ### Phase 4: Search & Discovery
 **Goal**: Users can search across all content and filter results by location, container, and tags
@@ -138,7 +141,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Foundation & Auth | 3/3 | Complete | 2026-01-22 |
 | 2. Data Model & CRUD | 6/6 | Complete | 2026-01-22 |
-| 3. Photo Capture | 0/TBD | Not started | - |
+| 3. Photo Capture | 0/4 | Ready | - |
 | 4. Search & Discovery | 0/TBD | Not started | - |
 | 5. PWA & Polish | 0/TBD | Not started | - |
 | 6. Unorganized Inbox | 0/TBD | Not started | - |
