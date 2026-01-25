@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { mdiCamera } from '@mdi/js'
 import { useAuth } from './composables/useAuth'
 
 const route = useRoute()
@@ -16,15 +17,14 @@ const showCameraFab = computed(() => {
 v-app
   router-view
 
-  //- Floating Action Button for Camera Capture
+  //- Floating Action Button for Camera Capture (offset above page FABs)
   v-btn(
     v-if="showCameraFab"
-    icon="mdi-camera"
-    color="primary"
+    :icon="mdiCamera"
+    color="secondary"
     size="large"
     position="fixed"
-    location="bottom right"
-    class="ma-4"
+    style="bottom: 88px; right: 16px"
     to="/capture"
   )
 </template>

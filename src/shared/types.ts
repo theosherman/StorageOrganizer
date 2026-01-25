@@ -1,9 +1,9 @@
 export type Bindings = {
   DB: D1Database
-  KV_SESSIONS: KVNamespace
   R2_IMAGES: R2Bucket
   GOOGLE_CLIENT_ID: string
   GOOGLE_CLIENT_SECRET: string
+  JWT_SECRET: string
   FRONTEND_URL?: string
   // R2 presigned URL credentials
   R2_ACCESS_KEY_ID: string
@@ -17,8 +17,6 @@ export interface Session {
   email: string
   name: string
   pictureUrl?: string
-  createdAt: number
-  lastActivityAt: number
 }
 
 // TenantDB interface for type checking

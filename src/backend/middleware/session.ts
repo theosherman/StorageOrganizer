@@ -1,37 +1,40 @@
+import { verify, sign } from 'hono/jwt'
 import type { Session } from '@shared/types'
 
-const SESSION_TTL = 2592000 // 30 days in seconds
+const SESSION_EXPIRY_SECONDS = 30 * 24 * 60 * 60 // 30 days
 
-export async function createSession(
-  kv: KVNamespace,
+export async function validateSessionToken(
+  token: string,
+  secret: string
+): Promise<Session | null> {
+  try {
+    const payload = await verify(token, secret, 'HS256')
+    return {
+      userId: payload.sub as string,
+      email: payload.email as string,
+      name: payload.name as string,
+      pictureUrl: payload.picture as string | undefined,
+    }
+  } catch {
+    return null
+  }
+}
+
+export async function createSessionToken(
+  secret: string,
   userId: string,
   email: string,
   name: string,
   pictureUrl?: string
 ): Promise<string> {
-  const sessionId = crypto.randomUUID()
-  const session: Session = {
-    userId,
-    email,
-    name,
-    pictureUrl,
-    createdAt: Date.now(),
-    lastActivityAt: Date.now()
-  }
-  await kv.put(`session:${sessionId}`, JSON.stringify(session), { expirationTtl: SESSION_TTL })
-  return sessionId
-}
-
-export async function validateSession(kv: KVNamespace, sessionId: string): Promise<Session | null> {
-  const data = await kv.get(`session:${sessionId}`)
-  if (!data) return null
-  const session: Session = JSON.parse(data)
-  // Renew TTL on activity
-  session.lastActivityAt = Date.now()
-  await kv.put(`session:${sessionId}`, JSON.stringify(session), { expirationTtl: SESSION_TTL })
-  return session
-}
-
-export async function destroySession(kv: KVNamespace, sessionId: string): Promise<void> {
-  await kv.delete(`session:${sessionId}`)
+  return sign(
+    {
+      sub: userId,
+      email,
+      name,
+      picture: pictureUrl,
+      exp: Math.floor(Date.now() / 1000) + SESSION_EXPIRY_SECONDS,
+    },
+    secret
+  )
 }

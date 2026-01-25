@@ -1,39 +1,34 @@
 import { Hono } from 'hono'
-import { Google, generateState, generateCodeVerifier } from 'arctic'
-import { setCookie, getCookie, deleteCookie } from 'hono/cookie'
+import { Google, generateCodeVerifier } from 'arctic'
+import { setCookie, deleteCookie } from 'hono/cookie'
+import { sign, verify } from 'hono/jwt'
 import type { Bindings, Variables } from '@shared/types'
-import { createSession, destroySession } from '../middleware/session'
+import { createSessionToken } from '../middleware/session'
 import { TenantDB } from '../db/queries'
 
 export const authRoutes = new Hono<{ Bindings: Bindings; Variables: Variables }>()
 
+
 // GET /auth/google - Start OAuth flow
 authRoutes.get('/google', async (c) => {
   const origin = new URL(c.req.url).origin
+  const codeVerifier = generateCodeVerifier()
+
+  // Sign the OAuth state as JWT (includes code_verifier)
+  const state = await sign(
+    {
+      v: codeVerifier, // code verifier
+      o: origin, // origin for callback
+      exp: Math.floor(Date.now() / 1000) + 600, // 10 min expiry
+    },
+    c.env.JWT_SECRET
+  )
+
   const google = new Google(
     c.env.GOOGLE_CLIENT_ID,
     c.env.GOOGLE_CLIENT_SECRET,
     `${origin}/auth/callback`
   )
-  const state = generateState()
-  const codeVerifier = generateCodeVerifier()
-
-  // Store in httpOnly cookies (10 min expiry)
-  setCookie(c, 'oauth_state', state, {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'Lax',
-    maxAge: 600,
-    path: '/'
-  })
-  setCookie(c, 'oauth_code_verifier', codeVerifier, {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'Lax',
-    maxAge: 600,
-    path: '/'
-  })
-
   const url = google.createAuthorizationURL(state, codeVerifier, ['openid', 'profile', 'email'])
   return c.redirect(url.toString())
 })
@@ -42,20 +37,23 @@ authRoutes.get('/google', async (c) => {
 authRoutes.get('/callback', async (c) => {
   const code = c.req.query('code')
   const state = c.req.query('state')
-  const storedState = getCookie(c, 'oauth_state')
-  const codeVerifier = getCookie(c, 'oauth_code_verifier')
 
-  // CSRF validation
-  if (!code || !state || !storedState || state !== storedState || !codeVerifier) {
+  if (!code || !state) {
+    return c.text('Missing code or state', 400)
+  }
+
+  // Verify and decode the state JWT
+  let oauthState: { v: string; o: string }
+  try {
+    oauthState = (await verify(state, c.env.JWT_SECRET, 'HS256')) as { v: string; o: string }
+  } catch {
     return c.text('Invalid OAuth state', 400)
   }
 
-  // Clear OAuth cookies
-  deleteCookie(c, 'oauth_state', { path: '/' })
-  deleteCookie(c, 'oauth_code_verifier', { path: '/' })
+  const codeVerifier = oauthState.v
+  const origin = oauthState.o
 
   try {
-    const origin = new URL(c.req.url).origin
     const google = new Google(
       c.env.GOOGLE_CLIENT_ID,
       c.env.GOOGLE_CLIENT_SECRET,
@@ -66,9 +64,10 @@ authRoutes.get('/callback', async (c) => {
 
     // Fetch Google user info
     const res = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
-      headers: { Authorization: `Bearer ${accessToken}` }
+      headers: { Authorization: `Bearer ${accessToken}` },
     })
-    const googleUser: { id: string; email: string; name?: string; picture?: string } = await res.json()
+    const googleUser: { id: string; email: string; name?: string; picture?: string } =
+      await res.json()
 
     // Find or create user
     const db = new TenantDB(c.env.DB, '') // No tenant for user lookup
@@ -79,24 +78,24 @@ authRoutes.get('/callback', async (c) => {
         googleId: googleUser.id,
         email: googleUser.email,
         name: googleUser.name,
-        pictureUrl: googleUser.picture
+        pictureUrl: googleUser.picture,
       })
     }
 
-    // Create session
-    const sessionId = await createSession(
-      c.env.KV_SESSIONS,
+    // Create session token (JWT)
+    const sessionToken = await createSessionToken(
+      c.env.JWT_SECRET,
       user.id,
       user.email,
       user.name || '',
       user.pictureUrl || undefined
     )
-    setCookie(c, 'session_id', sessionId, {
+    setCookie(c, 'session_id', sessionToken, {
       httpOnly: true,
       secure: true,
       sameSite: 'Lax',
       maxAge: 2592000, // 30 days
-      path: '/'
+      path: '/',
     })
 
     const frontendUrl = c.env.FRONTEND_URL || origin
@@ -109,11 +108,7 @@ authRoutes.get('/callback', async (c) => {
 
 // POST /auth/signout - Destroy session
 authRoutes.post('/signout', async (c) => {
-  const sessionId = getCookie(c, 'session_id')
-  if (sessionId) {
-    await destroySession(c.env.KV_SESSIONS, sessionId)
-    deleteCookie(c, 'session_id', { path: '/' })
-  }
+  deleteCookie(c, 'session_id', { path: '/' })
   return c.json({ success: true })
 })
 
@@ -125,7 +120,7 @@ authRoutes.get('/me', async (c) => {
     user: {
       email: session.email,
       name: session.name,
-      pictureUrl: session.pictureUrl
-    }
+      pictureUrl: session.pictureUrl,
+    },
   })
 })

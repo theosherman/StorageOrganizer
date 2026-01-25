@@ -1,15 +1,15 @@
 import { createMiddleware } from 'hono/factory'
 import { getCookie } from 'hono/cookie'
 import type { Bindings, Variables } from '@shared/types'
-import { validateSession } from './session'
+import { validateSessionToken } from './session'
 import { TenantDB } from '../db/queries'
 
-// Session middleware - validates session and populates context
+// Session middleware - validates JWT session and populates context
 export const sessionMiddleware = createMiddleware<{ Bindings: Bindings; Variables: Variables }>(
   async (c, next) => {
-    const sessionId = getCookie(c, 'session_id')
-    if (sessionId) {
-      const session = await validateSession(c.env.KV_SESSIONS, sessionId)
+    const token = getCookie(c, 'session_id')
+    if (token) {
+      const session = await validateSessionToken(token, c.env.JWT_SECRET)
       if (session) {
         c.set('session', session)
         c.set('userId', session.userId)
