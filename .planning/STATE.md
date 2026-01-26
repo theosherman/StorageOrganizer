@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-21)
 
 **Core value:** Find what you have before buying another one
-**Current focus:** Phase 3 - Photo Capture
+**Current focus:** Phase 4 - Search & Discovery
 
 ## Current Position
 
-Phase: 3 of 6 (Photo Capture)
-Plan: 3 of 4 in current phase
+Phase: 4 of 6 (Search & Discovery)
+Plan: 1 of TBD in current phase
 Status: In progress
-Last activity: 2026-01-23 — Completed 03-03-PLAN.md
+Last activity: 2026-01-26 — Completed 04-01-PLAN.md
 
-Progress: [████████████░░░░░░░░] ~40%
+Progress: [████████████████░░░░] ~53%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 3.9 min
-- Total execution time: 0.78 hours
+- Total plans completed: 14
+- Average duration: 3.6 min
+- Total execution time: 0.87 hours
 
 **By Phase:**
 
@@ -29,11 +29,12 @@ Progress: [████████████░░░░░░░░] ~40%
 |-------|-------|-------|----------|--------|
 | 01-foundation-auth | 3 | 11 min | 3.7 min | Complete |
 | 02-data-model-crud | 6 | 24 min | 4.0 min | Complete |
-| 03-photo-capture | 3 | 12 min | 4.0 min | In progress |
+| 03-photo-capture | 4 | 16 min | 4.0 min | Complete |
+| 04-search-discovery | 1 | 2 min | 2.0 min | In progress |
 
 **Recent Trend:**
-- Last 5 plans: 02-06 (2 min), 03-01 (4 min), 03-02 (4 min), 03-03 (4 min)
-- Trend: Consistent ~3-5 min/plan
+- Last 5 plans: 03-02 (4 min), 03-03 (4 min), 03-04 (multi-session), 04-01 (2 min)
+- Trend: Fast execution on focused backend tasks
 
 *Updated after each plan completion*
 
@@ -85,6 +86,12 @@ Recent decisions affecting current work:
 - [03-03] PhotoPreviewList tracks progress and errors per-photo for granular feedback
 - [03-03] ContainerCombobox accepts locationId prop, handles inline creation automatically
 - [03-03] Color label avatars for visual container distinction in dropdown
+- [03-04] Direct R2 upload via worker binding instead of presigned URLs (simpler, no extra secrets)
+- [03-04] Fixed capturePhoto race condition by using existing video element from template
+- [04-01] LIKE with wildcards for partial text matching across items/containers/locations
+- [04-01] OR logic for multi-tag search (any tag matches)
+- [04-01] 100 result limit to prevent unbounded queries
+- [04-01] Require at least one search parameter (no full item listing)
 
 ### Pending Todos
 
@@ -94,12 +101,18 @@ None yet.
 
 None yet.
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 001 | Create devcontainer.json for this project | 2026-01-22 | 2f31fe1 | [001-create-devcontainer](./quick/001-create-devcontainer/) |
+
 ## Session Continuity
 
-Last session: 2026-01-23
-Stopped at: Completed 03-03-PLAN.md
+Last session: 2026-01-26
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None
 
 ---
 *Created: 2026-01-21*
-*Last updated: 2026-01-23*
+*Last updated: 2026-01-26*
