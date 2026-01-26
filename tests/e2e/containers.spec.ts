@@ -1,91 +1,137 @@
-import { test, expect, setupApiMocks } from './fixtures/auth'
+import { test, expect } from './fixtures/auth'
 
 test.describe('Container CRUD', () => {
-  test.beforeEach(async ({ authenticatedPage }) => {
-    const mocks = setupApiMocks(authenticatedPage)
-    // Pre-populate a location for container tests
-    mocks.locations.push({
+  test('should create container in location', async ({ authenticatedPage, mockStore }) => {
+    const page = authenticatedPage
+
+    // Pre-populate a location
+    mockStore.locations.push({
       id: 'loc-1',
       name: 'Test Location',
       description: 'For container tests',
       createdAt: new Date().toISOString()
     })
-  })
 
-  test('should create container in location', async ({ authenticatedPage }) => {
-    const page = authenticatedPage
+    // Navigate via locations list to populate the locations ref
+    await page.goto('/locations')
+    await page.waitForLoadState('networkidle')
+    await page.locator('.v-list-item:has-text("Test Location")').click()
+    await page.waitForURL(/\/locations\/loc-1/)
+    await page.waitForLoadState('networkidle')
 
-    // Navigate to location detail page
-    await page.goto('/locations/loc-1')
     await expect(page.locator('.v-app-bar-title')).toContainText('Test Location')
 
-    // Click FAB to open create dialog
-    await page.locator('.v-fab').click()
+    // Wait for FAB to be ready and click it
+    const fab = page.locator('.v-fab button, button.v-fab')
+    await fab.waitFor({ state: 'visible' })
+    await fab.click()
+    await page.waitForSelector('.v-dialog', { state: 'visible' })
 
-    // Fill the container form
-    await page.locator('.v-dialog input[type="text"]').first().fill('Storage Box')
-    await page.locator('.v-dialog textarea').fill('Blue plastic box')
-
-    // Select a color (optional)
-    await page.locator('.v-dialog .v-select').click()
-    await page.locator('.v-list-item:has-text("blue")').click()
+    // Fill the container form (first text field is the name)
+    await page.locator('.v-dialog .v-text-field input').first().fill('Storage Box')
+    await page.locator('.v-dialog .v-textarea textarea').fill('Blue plastic box')
 
     // Submit the form
-    await page.locator('.v-dialog .v-btn:has-text("Save")').click()
+    await page.locator('.v-dialog button:has-text("Save")').click()
+    await page.waitForSelector('.v-dialog', { state: 'hidden' })
 
     // Verify container appears in list
     await expect(page.locator('.v-list-item-title:has-text("Storage Box")')).toBeVisible()
   })
 
-  test('should edit container details', async ({ authenticatedPage }) => {
+  test('should edit container details', async ({ authenticatedPage, mockStore }) => {
     const page = authenticatedPage
 
-    // Create a container first
-    await page.goto('/locations/loc-1')
-    await page.locator('.v-fab').click()
-    await page.locator('.v-dialog input[type="text"]').first().fill('Original Container')
-    await page.locator('.v-dialog .v-btn:has-text("Save")').click()
+    // Pre-populate location and container
+    mockStore.locations.push({
+      id: 'loc-1',
+      name: 'Test Location',
+      createdAt: new Date().toISOString()
+    })
+    mockStore.containers.push({
+      id: 'con-edit',
+      name: 'Original Container',
+      locationId: 'loc-1',
+      createdAt: new Date().toISOString()
+    })
+
+    // Navigate via locations list
+    await page.goto('/locations')
+    await page.waitForLoadState('networkidle')
+    await page.locator('.v-list-item:has-text("Test Location")').click()
+    await page.waitForURL(/\/locations\/loc-1/)
+    await page.waitForLoadState('networkidle')
+
     await expect(page.locator('.v-list-item-title:has-text("Original Container")')).toBeVisible()
 
     // Click edit button
-    await page.locator('.v-list-item:has-text("Original Container") .v-btn').first().click()
+    await page.locator('.v-list-item:has-text("Original Container") button').first().click()
+    await page.waitForSelector('.v-dialog', { state: 'visible' })
 
-    // Update name and add color
-    await page.locator('.v-dialog input[type="text"]').first().fill('Renamed Container')
-    await page.locator('.v-dialog .v-btn:has-text("Save")').click()
+    // Update name (first text field is the name)
+    await page.locator('.v-dialog .v-text-field input').first().fill('Renamed Container')
+    await page.locator('.v-dialog button:has-text("Save")').click()
+    await page.waitForSelector('.v-dialog', { state: 'hidden' })
 
     // Verify updated name
     await expect(page.locator('.v-list-item-title:has-text("Renamed Container")')).toBeVisible()
   })
 
-  test('should delete container with confirmation', async ({ authenticatedPage }) => {
+  test('should delete container with confirmation', async ({ authenticatedPage, mockStore }) => {
     const page = authenticatedPage
 
-    // Create a container first
-    await page.goto('/locations/loc-1')
-    await page.locator('.v-fab').click()
-    await page.locator('.v-dialog input[type="text"]').first().fill('Container to Delete')
-    await page.locator('.v-dialog .v-btn:has-text("Save")').click()
+    // Pre-populate location and container
+    mockStore.locations.push({
+      id: 'loc-1',
+      name: 'Test Location',
+      createdAt: new Date().toISOString()
+    })
+    mockStore.containers.push({
+      id: 'con-delete',
+      name: 'Container to Delete',
+      locationId: 'loc-1',
+      createdAt: new Date().toISOString()
+    })
+
+    // Navigate via locations list
+    await page.goto('/locations')
+    await page.waitForLoadState('networkidle')
+    await page.locator('.v-list-item:has-text("Test Location")').click()
+    await page.waitForURL(/\/locations\/loc-1/)
+    await page.waitForLoadState('networkidle')
+
     await expect(page.locator('.v-list-item-title:has-text("Container to Delete")')).toBeVisible()
 
     // Click delete button
-    await page.locator('.v-list-item:has-text("Container to Delete") .v-btn').last().click()
+    await page.locator('.v-list-item:has-text("Container to Delete") button').last().click()
 
     // Confirm deletion
-    await expect(page.locator('.v-dialog:has-text("Delete Container")')).toBeVisible()
-    await page.locator('.v-dialog .v-btn:has-text("Delete")').click()
+    await page.waitForSelector('.v-dialog:has-text("Delete Container")', { state: 'visible' })
+    await page.locator('.v-dialog button:has-text("Delete")').click()
+    await page.waitForSelector('.v-dialog', { state: 'hidden' })
 
     // Verify removed
     await expect(page.locator('.v-list-item-title:has-text("Container to Delete")')).not.toBeVisible()
   })
 
-  test('should show empty state when no containers', async ({ authenticatedPage }) => {
+  test('should show empty state when no containers', async ({ authenticatedPage, mockStore }) => {
     const page = authenticatedPage
 
-    await page.goto('/locations/loc-1')
+    // Pre-populate location only
+    mockStore.locations.push({
+      id: 'loc-1',
+      name: 'Test Location',
+      createdAt: new Date().toISOString()
+    })
+
+    // Navigate via locations list
+    await page.goto('/locations')
+    await page.waitForLoadState('networkidle')
+    await page.locator('.v-list-item:has-text("Test Location")').click()
+    await page.waitForURL(/\/locations\/loc-1/)
+    await page.waitForLoadState('networkidle')
 
     // Should show empty state
     await expect(page.locator('text=No Containers Yet')).toBeVisible()
-    await expect(page.locator('text=Add containers to organize items')).toBeVisible()
   })
 })

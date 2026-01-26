@@ -26,3 +26,7 @@ npm-debug.log*
 
 wrangler.toml
 .pnpm-store/
+
+# Playwright
+playwright-report/
+test-results/
