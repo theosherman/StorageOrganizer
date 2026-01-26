@@ -1,5 +1,5 @@
 import { drizzle } from 'drizzle-orm/d1'
-import { eq, and, count } from 'drizzle-orm'
+import { eq, and, count, or, ilike, sql } from 'drizzle-orm'
 import * as schema from './schema'
 
 export class TenantDB {
@@ -124,5 +124,86 @@ export class TenantDB {
 
   async removeItemImage(imageId: string) {
     return this.db.delete(schema.itemImages).where(and(eq(schema.itemImages.id, imageId), eq(schema.itemImages.userId, this.tenantId))).returning().get()
+  }
+
+  // Search methods
+  async searchAll(params: { query?: string; locationId?: string; containerId?: string; tags?: string[] }) {
+    const { query, locationId, containerId, tags } = params
+
+    // Build base query with joins
+    let queryBuilder = this.db
+      .select({
+        id: schema.items.id,
+        title: schema.items.title,
+        description: schema.items.description,
+        tags: schema.items.tags,
+        createdAt: schema.items.createdAt,
+        containerId: schema.containers.id,
+        containerName: schema.containers.name,
+        containerColorLabel: schema.containers.colorLabel,
+        locationId: schema.locations.id,
+        locationName: schema.locations.name
+      })
+      .from(schema.items)
+      .leftJoin(schema.containers, eq(schema.items.containerId, schema.containers.id))
+      .leftJoin(schema.locations, eq(schema.containers.locationId, schema.locations.id))
+      .where(eq(schema.items.userId, this.tenantId))
+
+    // Build where conditions
+    const conditions = [eq(schema.items.userId, this.tenantId)]
+
+    // Text search across multiple fields
+    if (query) {
+      conditions.push(
+        or(
+          ilike(schema.items.title, `%${query}%`),
+          ilike(schema.items.description, `%${query}%`),
+          ilike(schema.containers.name, `%${query}%`),
+          ilike(schema.locations.name, `%${query}%`)
+        )!
+      )
+    }
+
+    // Filter by locationId
+    if (locationId) {
+      conditions.push(eq(schema.containers.locationId, locationId))
+    }
+
+    // Filter by containerId
+    if (containerId) {
+      conditions.push(eq(schema.items.containerId, containerId))
+    }
+
+    // Filter by tags (OR logic - any tag matches)
+    if (tags && tags.length > 0) {
+      const tagConditions = tags.map(tag =>
+        sql`EXISTS (SELECT 1 FROM json_each(${schema.items.tags}) WHERE json_each.value = ${tag})`
+      )
+      conditions.push(or(...tagConditions)!)
+    }
+
+    // Apply all conditions
+    const results = await this.db
+      .select({
+        id: schema.items.id,
+        title: schema.items.title,
+        description: schema.items.description,
+        tags: schema.items.tags,
+        createdAt: schema.items.createdAt,
+        containerId: schema.containers.id,
+        containerName: schema.containers.name,
+        containerColorLabel: schema.containers.colorLabel,
+        locationId: schema.locations.id,
+        locationName: schema.locations.name
+      })
+      .from(schema.items)
+      .leftJoin(schema.containers, eq(schema.items.containerId, schema.containers.id))
+      .leftJoin(schema.locations, eq(schema.containers.locationId, schema.locations.id))
+      .where(and(...conditions))
+      .orderBy(schema.items.createdAt)
+      .limit(100)
+      .all()
+
+    return results
   }
 }
