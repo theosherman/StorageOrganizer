@@ -22,7 +22,8 @@ onMounted(async () => {
 })
 
 async function handleCapture() {
-  const blob = await capturePhoto()
+  if (!videoRef.value) return
+  const blob = await capturePhoto(videoRef.value)
   if (blob) {
     emit('captured', blob)
   }

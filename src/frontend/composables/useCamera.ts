@@ -62,25 +62,13 @@ export function useCamera() {
     isActive.value = false
   }
 
-  async function capturePhoto(): Promise<Blob | null> {
-    if (!stream.value) {
+  async function capturePhoto(video: HTMLVideoElement): Promise<Blob | null> {
+    if (!stream.value || !video) {
       error.value = 'Camera not active'
       return null
     }
 
     try {
-      // Create video element to capture frame
-      const video = document.createElement('video')
-      video.srcObject = stream.value
-      video.playsInline = true
-      await video.play()
-
-      // Wait for video to be ready
-      await new Promise(resolve => {
-        video.onloadedmetadata = resolve
-      })
-
-      // Create canvas and capture frame
       const canvas = document.createElement('canvas')
       canvas.width = video.videoWidth
       canvas.height = video.videoHeight
@@ -93,11 +81,8 @@ export function useCamera() {
 
       ctx.drawImage(video, 0, 0)
 
-      // Convert to Blob efficiently
       return new Promise((resolve) => {
-        canvas.toBlob((blob) => {
-          resolve(blob)
-        }, 'image/jpeg', 0.95) // High quality JPEG
+        canvas.toBlob((blob) => resolve(blob), 'image/jpeg', 0.95)
       })
     } catch (err: any) {
       error.value = `Capture failed: ${err.message}`

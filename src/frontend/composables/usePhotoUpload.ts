@@ -1,7 +1,5 @@
 import { ref } from 'vue'
 import imageCompression from 'browser-image-compression'
-import { api } from '../api/client'
-import type { PresignedUrlResponse } from '@shared/types'
 
 export function usePhotoUpload() {
   const uploading = ref(false)
@@ -25,28 +23,25 @@ export function usePhotoUpload() {
 
       progress.value = 25
 
-      // Step 2: Get presigned URL from backend
-      const { uploadUrl, r2Key } = await api<PresignedUrlResponse>('/api/photos/presigned-url', {
-        method: 'POST',
-        body: { itemId, mimeType: compressed.type }
-      })
-
-      progress.value = 35
-
-      // Step 3: Upload to R2 via presigned URL with XHR for progress tracking
-      await new Promise<void>((resolve, reject) => {
+      // Step 2: Upload directly to worker with XHR for progress tracking
+      const r2Key = await new Promise<string>((resolve, reject) => {
         const xhr = new XMLHttpRequest()
 
         xhr.upload.addEventListener('progress', (e) => {
           if (e.lengthComputable) {
-            // Map upload progress from 35% to 100%
-            progress.value = 35 + Math.round((e.loaded / e.total) * 65)
+            // Map upload progress from 25% to 100%
+            progress.value = 25 + Math.round((e.loaded / e.total) * 75)
           }
         })
 
         xhr.addEventListener('load', () => {
           if (xhr.status >= 200 && xhr.status < 300) {
-            resolve()
+            try {
+              const response = JSON.parse(xhr.responseText)
+              resolve(response.r2Key)
+            } catch {
+              reject(new Error('Invalid response from server'))
+            }
           } else {
             reject(new Error(`Upload failed with status ${xhr.status}`))
           }
@@ -60,8 +55,9 @@ export function usePhotoUpload() {
           reject(new Error('Upload cancelled'))
         })
 
-        xhr.open('PUT', uploadUrl)
+        xhr.open('POST', `/api/photos/upload/${itemId}`)
         xhr.setRequestHeader('Content-Type', compressed.type)
+        xhr.withCredentials = true
         xhr.send(compressed)
       })
 

@@ -5,11 +5,6 @@ export type Bindings = {
   GOOGLE_CLIENT_SECRET: string
   JWT_SECRET: string
   FRONTEND_URL?: string
-  // R2 presigned URL credentials
-  R2_ACCESS_KEY_ID: string
-  R2_SECRET_ACCESS_KEY: string
-  R2_ACCOUNT_ID: string
-  R2_BUCKET_NAME: string
 }
 
 export interface Session {
@@ -61,12 +56,6 @@ export type Variables = {
   db?: TenantDB
 }
 
-export interface PresignedUrlRequest {
-  itemId: string
-  mimeType: string
-}
-
-export interface PresignedUrlResponse {
-  uploadUrl: string
+export interface PhotoUploadResponse {
   r2Key: string
 }
