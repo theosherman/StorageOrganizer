@@ -10,7 +10,8 @@
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
         "PKief.material-icon-theme",
-        "vitest.explorer"
+        "vitest.explorer",
+        "ms-playwright.playwright"
       ],
       "settings": {
         "editor.formatOnSave": true,
@@ -38,7 +39,7 @@
     }
   },
 
-  "postCreateCommand": "curl -fsSL https://bun.sh/install | bash && sudo corepack enable && pnpm install",
+  "postCreateCommand": "curl -fsSL https://bun.sh/install | bash && sudo corepack enable && pnpm install && pnpm exec playwright install --with-deps chromium",
 
   "remoteUser": "node"
 }
