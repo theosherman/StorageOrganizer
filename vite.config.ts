@@ -16,5 +16,6 @@ export default defineConfig({
       '@shared': resolve(__dirname, 'src/shared')
     }
   },
-  build: { outDir: 'dist', emptyOutDir: true }
+  build: { outDir: 'dist', emptyOutDir: true },
+  server: { host: true }
 })
