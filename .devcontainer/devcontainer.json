@@ -1,12 +1,7 @@
 {
   "name": "StorageOrganizer Dev Container",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
-
-  "features": {
-    "ghcr.io/devcontainers/features/bun:1": {
-      "version": "latest"
-    }
-  },
+  "runArgs": ["--env-file", ".env"],
 
   "customizations": {
     "vscode": {
@@ -14,9 +9,8 @@
         "Vue.volar",
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
-        "bradlc.vscode-tailwindcss",
         "PKief.material-icon-theme",
-        "ZixuanChen.vitest-explorer"
+        "vitest.explorer"
       ],
       "settings": {
         "editor.formatOnSave": true,
@@ -44,7 +38,7 @@
     }
   },
 
-  "postCreateCommand": "corepack enable && pnpm install",
+  "postCreateCommand": "curl -fsSL https://bun.sh/install | bash && sudo corepack enable && pnpm install",
 
   "remoteUser": "node"
 }
