@@ -39,32 +39,32 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Photo Capture
 
-- [ ] **PHOTO-01**: User can take photo using device camera
-- [ ] **PHOTO-02**: User can add multiple photos to an item
-- [ ] **PHOTO-03**: User sees photo preview before saving
-- [ ] **PHOTO-04**: Main page has prominent camera button for quick capture
-- [ ] **PHOTO-05**: After capture, user sees preview list with title field and container dropdown
-- [ ] **PHOTO-06**: User can take additional photos via + button in preview list
-- [ ] **PHOTO-07**: Container dropdown allows typing to create new container inline
-- [ ] **PHOTO-08**: Default container is last-used container (if any)
+- [x] **PHOTO-01**: User can take photo using device camera
+- [x] **PHOTO-02**: User can add multiple photos to an item
+- [x] **PHOTO-03**: User sees photo preview before saving
+- [x] **PHOTO-04**: Main page has prominent camera button for quick capture
+- [x] **PHOTO-05**: After capture, user sees preview list with title field and container dropdown
+- [x] **PHOTO-06**: User can take additional photos via + button in preview list
+- [x] **PHOTO-07**: Container dropdown allows typing to create new container inline
+- [x] **PHOTO-08**: Default container is last-used container (if any)
 - [ ] **PHOTO-09**: Default title is timestamp (recognized as unorganized by app)
 
 ### Tags
 
-- [ ] **TAG-01**: User can create custom tags
-- [ ] **TAG-02**: User can assign multiple tags to an item
-- [ ] **TAG-03**: User can remove tags from an item
-- [ ] **TAG-04**: Tags are personal to each user
+- [x] **TAG-01**: User can create custom tags
+- [x] **TAG-02**: User can assign multiple tags to an item
+- [x] **TAG-03**: User can remove tags from an item
+- [x] **TAG-04**: Tags are personal to each user
 
 ### Search
 
-- [ ] **SRCH-01**: User can search from main page search bar
-- [ ] **SRCH-02**: Search matches item titles, descriptions, tags
-- [ ] **SRCH-03**: Search matches container names and location names
-- [ ] **SRCH-04**: Search supports partial matching (e.g., "screw" finds "screwdriver")
-- [ ] **SRCH-05**: User can filter results by location
-- [ ] **SRCH-06**: User can filter results by container
-- [ ] **SRCH-07**: User can filter results by tag
+- [x] **SRCH-01**: User can search from main page search bar
+- [x] **SRCH-02**: Search matches item titles, descriptions, tags
+- [x] **SRCH-03**: Search matches container names and location names
+- [x] **SRCH-04**: Search supports partial matching (e.g., "screw" finds "screwdriver")
+- [x] **SRCH-05**: User can filter results by location
+- [x] **SRCH-06**: User can filter results by container
+- [x] **SRCH-07**: User can filter results by tag
 
 ### UI/UX
 
@@ -131,26 +131,26 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ITEM-04 | Phase 2 | Complete |
 | ITEM-05 | Phase 2 | Complete |
 | ITEM-06 | Phase 6 | Pending |
-| PHOTO-01 | Phase 3 | Pending |
-| PHOTO-02 | Phase 3 | Pending |
-| PHOTO-03 | Phase 3 | Pending |
-| PHOTO-04 | Phase 3 | Pending |
-| PHOTO-05 | Phase 3 | Pending |
-| PHOTO-06 | Phase 3 | Pending |
-| PHOTO-07 | Phase 3 | Pending |
-| PHOTO-08 | Phase 3 | Pending |
+| PHOTO-01 | Phase 3 | Complete |
+| PHOTO-02 | Phase 3 | Complete |
+| PHOTO-03 | Phase 3 | Complete |
+| PHOTO-04 | Phase 3 | Complete |
+| PHOTO-05 | Phase 3 | Complete |
+| PHOTO-06 | Phase 3 | Complete |
+| PHOTO-07 | Phase 3 | Complete |
+| PHOTO-08 | Phase 3 | Complete |
 | PHOTO-09 | Phase 6 | Pending |
-| TAG-01 | Phase 4 | Pending |
-| TAG-02 | Phase 4 | Pending |
-| TAG-03 | Phase 4 | Pending |
-| TAG-04 | Phase 4 | Pending |
-| SRCH-01 | Phase 4 | Pending |
-| SRCH-02 | Phase 4 | Pending |
-| SRCH-03 | Phase 4 | Pending |
-| SRCH-04 | Phase 4 | Pending |
-| SRCH-05 | Phase 4 | Pending |
-| SRCH-06 | Phase 4 | Pending |
-| SRCH-07 | Phase 4 | Pending |
+| TAG-01 | Phase 4 | Complete |
+| TAG-02 | Phase 4 | Complete |
+| TAG-03 | Phase 4 | Complete |
+| TAG-04 | Phase 4 | Complete |
+| SRCH-01 | Phase 4 | Complete |
+| SRCH-02 | Phase 4 | Complete |
+| SRCH-03 | Phase 4 | Complete |
+| SRCH-04 | Phase 4 | Complete |
+| SRCH-05 | Phase 4 | Complete |
+| SRCH-06 | Phase 4 | Complete |
+| SRCH-07 | Phase 4 | Complete |
 | UI-01 | Phase 5 | Pending |
 | UI-02 | Phase 5 | Pending |
 | UI-03 | Phase 5 | Pending |
@@ -163,4 +163,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-01-21*
-*Last updated: 2026-01-22 after Phase 2 completion*
+*Last updated: 2026-01-25 after Phase 4 completion*

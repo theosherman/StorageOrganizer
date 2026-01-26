@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation & Auth** - Project setup, Google OAuth, session persistence
 - [x] **Phase 2: Data Model & CRUD** - Locations, containers, items with full CRUD operations
 - [x] **Phase 3: Photo Capture** - Camera integration, R2 storage, multi-photo workflow
-- [ ] **Phase 4: Search & Discovery** - Search functionality, filtering, tagging system
+- [x] **Phase 4: Search & Discovery** - Search functionality, filtering, tagging system
 - [ ] **Phase 5: PWA & Polish** - PWA installation, dark mode, mobile-first responsive design
 - [ ] **Phase 6: Unorganized Inbox** - Inbox for incomplete items/containers with lazy organization flow
 
@@ -96,8 +96,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Backend search API (TenantDB.searchAll, GET /api/search endpoint)
-- [ ] 04-02-PLAN.md — Frontend search UI (useSearch composable, SearchBar, SearchPage, navigation)
+- [x] 04-01-PLAN.md — Backend search API (TenantDB.searchAll, GET /api/search endpoint)
+- [x] 04-02-PLAN.md — Frontend search UI (useSearch composable, SearchBar, SearchPage, navigation)
 
 ### Phase 5: PWA & Polish
 **Goal**: Users can install app as PWA and use mobile-first responsive design with dark mode
@@ -143,10 +143,10 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Foundation & Auth | 3/3 | Complete | 2026-01-22 |
 | 2. Data Model & CRUD | 6/6 | Complete | 2026-01-22 |
 | 3. Photo Capture | 4/4 | Complete | 2026-01-25 |
-| 4. Search & Discovery | 0/2 | Ready | - |
+| 4. Search & Discovery | 2/2 | Complete | 2026-01-25 |
 | 5. PWA & Polish | 0/TBD | Not started | - |
 | 6. Unorganized Inbox | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-25*
+*Last updated: 2026-01-25 after Phase 4 completion*
