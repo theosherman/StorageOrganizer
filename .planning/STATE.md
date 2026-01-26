@@ -99,7 +99,8 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+1 pending — `/gsd:check-todos` to review
+- Add Playwright integration tests for completed features (testing)
 
 ### Blockers/Concerns
 
