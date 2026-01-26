@@ -7,6 +7,7 @@ import { locationsRouter } from './routes/locations'
 import { containersRouter } from './routes/containers'
 import { itemsRouter } from './routes/items'
 import { photosRouter } from './routes/photos'
+import { search } from './routes/search'
 
 const app = new Hono<{ Bindings: Bindings; Variables: Variables }>()
 
@@ -25,6 +26,7 @@ app.route('/auth', authRoutes)
 // Health check
 app.get('/health', (c) => c.json({ status: 'ok' }))
 
+
 // Protected API routes will use tenantMiddleware
 app.use('/api/*', tenantMiddleware)
 
@@ -33,5 +35,6 @@ app.route('/api/locations', locationsRouter)
 app.route('/api/containers', containersRouter)
 app.route('/api/items', itemsRouter)
 app.route('/api/photos', photosRouter)
+app.route('/api/search', search)
 
 export default app

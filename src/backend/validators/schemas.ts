@@ -48,10 +48,14 @@ export const itemSchemas = {
   })
 }
 
-// Photo schemas
-export const photoSchemas = {
-  presignedUrl: z.object({
-    itemId: z.string().uuid(),
-    mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp'])
+// Search schemas
+export const searchQuerySchema = z.object({
+  q: z.string().min(1).optional(),
+  locationId: z.string().uuid().optional(),
+  containerId: z.string().uuid().optional(),
+  tags: z.union([z.string(), z.array(z.string())]).optional().transform(val => {
+    if (!val) return undefined
+    return Array.isArray(val) ? val : [val]
   })
-}
+})
+
