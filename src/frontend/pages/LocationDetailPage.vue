@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { mdiArrowLeft, mdiPlus, mdiPencil, mdiDelete, mdiPackageVariant } from '@mdi/js'
+import { mdiArrowLeft, mdiPlus, mdiPencil, mdiDelete, mdiPackageVariant, mdiMagnify } from '@mdi/js'
 import { useLocations } from '../composables/useLocations'
 import { useContainers } from '../composables/useContainers'
 import EntityForm from '../components/EntityForm.vue'
@@ -68,6 +68,8 @@ const colors = ['red', 'pink', 'purple', 'blue', 'cyan', 'teal', 'green', 'lime'
 v-app-bar(color="primary")
   v-btn(:icon="mdiArrowLeft" @click="router.back()")
   v-app-bar-title {{ location?.name || 'Location' }}
+  v-spacer
+  v-btn(:icon="mdiMagnify" variant="text" @click="router.push('/search')")
 
 v-main
   v-container

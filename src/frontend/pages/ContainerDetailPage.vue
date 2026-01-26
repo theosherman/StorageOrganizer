@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { useRoute } from 'vue-router'
-import { mdiArrowLeft, mdiPlus } from '@mdi/js'
+import { useRoute, useRouter } from 'vue-router'
+import { mdiArrowLeft, mdiPlus, mdiMagnify } from '@mdi/js'
 import { useContainers } from '../composables/useContainers'
 import { useItems } from '../composables/useItems'
 import ItemCard from '../components/ItemCard.vue'
@@ -10,6 +10,7 @@ import EntityForm from '../components/EntityForm.vue'
 import DeleteDialog from '../components/DeleteDialog.vue'
 
 const route = useRoute()
+const router = useRouter()
 const containerId = route.params.id as string
 
 const { getContainer } = useContainers()
@@ -58,12 +59,14 @@ async function handleDelete(item: { id: string; title: string }) {
 
 <template lang="pug">
 v-app-bar(:color="containerColor")
-  v-btn(icon @click="$router.back()")
+  v-btn(icon @click="router.back()")
     v-icon {{ mdiArrowLeft }}
   v-app-bar-title
     span(v-if="loadingContainer") Loading...
     span(v-else) {{ container?.name || 'Container' }}
     v-chip(v-if="container?.colorLabel" size="small" :color="container.colorLabel" class="ml-2") {{ container.colorLabel }}
+  v-spacer
+  v-btn(:icon="mdiMagnify" variant="text" @click="router.push('/search')")
 
 v-main
   v-container

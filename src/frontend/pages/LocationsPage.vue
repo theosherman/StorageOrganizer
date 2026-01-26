@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { mdiAccount, mdiPlus, mdiPencil, mdiDelete, mdiMapMarker } from '@mdi/js'
+import { mdiAccount, mdiPlus, mdiPencil, mdiDelete, mdiMapMarker, mdiMagnify } from '@mdi/js'
 import { useAuth } from '../composables/useAuth'
 import { useLocations } from '../composables/useLocations'
 import EntityForm from '../components/EntityForm.vue'
@@ -58,6 +58,7 @@ function navigateToDetail(id: string) {
 v-app-bar(color="primary")
   v-app-bar-title Locations
   v-spacer
+  v-btn(:icon="mdiMagnify" variant="text" @click="router.push('/search')")
   v-menu(v-if="user")
     template(#activator="{ props }")
       v-btn(v-bind="props" icon)
