@@ -8,6 +8,7 @@ const routes = [
   { path: '/locations/:id', name: 'location-detail', component: () => import('../pages/LocationDetailPage.vue') },
   { path: '/containers/:id', name: 'container-detail', component: () => import('../pages/ContainerDetailPage.vue') },
   { path: '/capture', name: 'capture', component: () => import('../pages/CapturePage.vue') },
+  { path: '/search', name: 'search', component: () => import('../pages/SearchPage.vue') },
 ]
 
 const router = createRouter({ history: createWebHistory(), routes })
